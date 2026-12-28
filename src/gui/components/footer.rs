@@ -46,11 +46,7 @@ pub fn footer<'a>(
     } else {
         "Made with"
     };
-    let by = if language == Language::RU {
-        ""
-    } else {
-        "by "
-    };
+    let by = if language == Language::RU { "" } else { "by " };
 
     let footer_row = Row::new()
         .spacing(10)
@@ -102,11 +98,7 @@ pub fn footer<'a>(
 }
 
 fn footer_label(language: Language, ru: &'static str, en: &'static str) -> &'static str {
-    if language == Language::RU {
-        ru
-    } else {
-        en
-    }
+    if language == Language::RU { ru } else { en }
 }
 
 fn get_button_roadmap<'a>(language: Language) -> Tooltip<'a, Message, StyleType> {
@@ -125,11 +117,7 @@ fn get_button_roadmap<'a>(language: Language) -> Tooltip<'a, Message, StyleType>
 
     Tooltip::new(
         content,
-        row_open_link_tooltip(footer_label(
-            language,
-            "Планы развития",
-            "Roadmap",
-        )),
+        row_open_link_tooltip(footer_label(language, "Планы развития", "Roadmap")),
         Position::Top,
     )
     .gap(10)
@@ -223,11 +211,7 @@ fn get_button_sponsor<'a>(language: Language) -> Tooltip<'a, Message, StyleType>
 
     Tooltip::new(
         content,
-        row_open_link_tooltip(footer_label(
-            language,
-            "Поддержать проект",
-            "Sponsor",
-        )),
+        row_open_link_tooltip(footer_label(language, "Поддержать проект", "Sponsor")),
         Position::Top,
     )
     .gap(10)
