@@ -128,6 +128,12 @@ fn row_language_scale_factor<'a>(
 }
 
 fn language_picklist<'a>(language: Language) -> Container<'a, Message, StyleType> {
+    let not_updated_tooltip = if language == Language::RU {
+        "Выбранный язык не полностью\nобновлён до версии 1.6"
+    } else {
+        "The selected language is not\nfully updated to version 1.6"
+    };
+
     let mut flag_row = Row::new()
         .align_y(Alignment::Center)
         .spacing(10)
@@ -148,7 +154,7 @@ fn language_picklist<'a>(language: Language) -> Container<'a, Message, StyleType
                 .height(20)
                 .width(20)
                 .class(ButtonType::Alert),
-                row_open_link_tooltip("The selected language is not\nfully updated to version 1.6"),
+                row_open_link_tooltip(not_updated_tooltip),
                 Position::FollowCursor,
             )
             .class(ContainerType::Tooltip)

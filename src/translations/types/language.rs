@@ -14,7 +14,6 @@ use crate::countries::flags_pictures::{
 #[derive(PartialEq, Eq, Clone, Copy, Debug, Serialize, Deserialize, Hash, Default)]
 pub enum Language {
     /// English.
-    #[default]
     EN,
     /// Italian.
     IT,
@@ -42,6 +41,7 @@ pub enum Language {
     /// Turkish
     TR,
     /// Russian
+    #[default]
     RU,
     /// Greek
     EL,

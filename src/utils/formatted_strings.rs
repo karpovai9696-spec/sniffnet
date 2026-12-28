@@ -9,8 +9,10 @@ use crate::utils::types::timestamp::Timestamp;
 use jiff::tz::TimeZone;
 use sniffnet_packet_parser::LinkType;
 
-/// Application version number (to be displayed in gui footer)
-pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
+/// Application version number (to be displayed in gui footer).
+/// The Russian fork keeps the Cargo/MSI version at 1.6.0 (numeric MSI ProductVersion)
+/// and appends its own suffix for display.
+pub const APP_VERSION: &str = concat!(env!("CARGO_PKG_VERSION"), "-ru.1");
 
 // /// Computes the String representing the percentage of filtered bytes/packets
 // pub fn get_percentage_string(observed: u128, filtered: u128) -> String {
@@ -28,15 +30,22 @@ pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 #[allow(clippy::print_stdout)]
 pub fn print_cli_welcome_message() {
     let ver = APP_VERSION;
+    let box_width = 68;
+    let title = format!("Sniffnet {ver}");
+    let padding = box_width.saturating_sub(title.len());
+    let mut title_line = " ".repeat(padding / 2);
+    title_line.push_str(&title);
+    title_line.push_str(&" ".repeat(padding - padding / 2));
+    let blank_line = " ".repeat(box_width);
     print!(
         "\n\
 ╭────────────────────────────────────────────────────────────────────╮\n\
-│                                                                    │\n\
-│                           Sniffnet {ver}                           │\n\
-│                                                                    │\n\
+│{blank_line}│\n\
+│{title_line}│\n\
+│{blank_line}│\n\
 │           → Website: https://sniffnet.app                          │\n\
 │           → GitHub:  https://github.com/GyulyVGC/sniffnet          │\n\
-│                                                                    │\n\
+│{blank_line}│\n\
 ╰────────────────────────────────────────────────────────────────────╯\n\n"
     );
 }

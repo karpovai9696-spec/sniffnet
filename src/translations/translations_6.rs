@@ -80,7 +80,7 @@ pub fn waiting_ipfix_connections_translation(language: Language) -> &'static str
         Language::IT => "Nessun tipo di traffico è stato osservato finora. Attendo flussi IPFIX...",
         Language::ZH => "尚未观察到任何流量。正在等待 IPFIX 流...",
         Language::ZH_TW => "尚未觀察到任何流量。正在等待 IPFIX 流量...",
-        Language::RU => "Пока трафик не наблюдался. Ожидание потоков IPFIX...",
+        Language::RU => "Трафик пока не обнаружен. Ожидание потоков IPFIX...",
         Language::SQ => "Nuk po vërehet ndonjë trafik. Në pritje të flukseve IPFIX...",
         Language::FR => "Aucun trafic n'a encore été observé. En attente de flux IPFIX...",
         Language::ES => "Aún no se ha observado tráfico. Esperando flujos IPFIX...",

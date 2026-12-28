@@ -1,0 +1,70 @@
+name: ru-build
+
+# Builds the Russian-localized Sniffnet binary and Windows MSI installer.
+# The MSI is uploaded as an Actions artifact; no release is created and no
+# write permissions are needed.
+on:
+  push:
+    branches: ["ru-localization"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Npcap SDK (headers and import libraries for linking)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://npcap.com/dist/npcap-sdk-1.16.zip" -OutFile "$env:TEMP\npcap-sdk.zip"
+          Expand-Archive -LiteralPath "$env:TEMP\npcap-sdk.zip" -DestinationPath "$env:TEMP\npcap-sdk" -Force
+          "LIB=$env:TEMP\npcap-sdk\Lib\x64" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build release binary
+        shell: pwsh
+        run: cargo build --locked --release --target x86_64-pc-windows-msvc
+
+      - name: Install WiX 3.11 and cargo-wix
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/wixtoolset/wix3/releases/download/wix3112rtm/wix311-binaries.zip" -OutFile "$env:TEMP\wix-binaries.zip"
+          Expand-Archive -LiteralPath "$env:TEMP\wix-binaries.zip" -DestinationPath "$env:TEMP\wix" -Force
+          Add-Content -Path $env:GITHUB_PATH -Value "$env:TEMP\wix"
+          cargo install cargo-wix --locked
+
+      - name: Build MSI
+        shell: pwsh
+        run: |
+          cargo wix --package sniffnet --no-build --nocapture --target x86_64-pc-windows-msvc
+          Write-Host "::group::target/wix contents"
+          Get-ChildItem target\wix -Force | Select-Object Name, Length | Format-Table -AutoSize
+          Write-Host "::endgroup::"
+          $msi = Get-ChildItem target\wix -Filter 'sniffnet*.msi' | Select-Object -First 1
+          if (-not $msi) { throw "MSI file was not produced in target/wix" }
+          New-Item -ItemType Directory -Path artifacts -Force | Out-Null
+          $dst = Join-Path (Resolve-Path artifacts) 'Sniffnet-1.6.0-ru.1-x64.msi'
+          Copy-Item $msi.FullName $dst -Force
+          $hash = (Get-FileHash $dst -Algorithm SHA256).Hash
+          Write-Host "MSI: $dst"
+          Write-Host "Size: $((Get-Item $dst).Length) bytes"
+          Write-Host "SHA-256: $hash"
+          "$hash *$(Split-Path $dst -Leaf)" | Set-Content artifacts\sha256sum.txt -Encoding ascii
+          Get-ChildItem artifacts | Select-Object Name, Length | Format-Table -AutoSize
+
+      - name: Upload MSI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sniffnet-ru-msi
+          path: artifacts/
+          if-no-files-found: error

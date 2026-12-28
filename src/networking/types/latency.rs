@@ -47,7 +47,7 @@ pub async fn measure_latency(ip: IpAddr) -> LatencyStatus {
     }
 
     match received {
-        0 => LatencyStatus::Failed(last_error.unwrap_or_else(|| "No reply".to_string())),
+        0 => LatencyStatus::Failed(last_error.unwrap_or_else(|| "Нет ответа".to_string())),
         n => LatencyStatus::Measured(sum / n),
     }
 }

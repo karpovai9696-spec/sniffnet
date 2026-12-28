@@ -303,7 +303,7 @@ pub fn link_type_translation(language: Language) -> &'static str {
         Language::FR => "Type de connexion",
         Language::DE => "Verbindungsart",
         Language::PL => "Typ łącza",
-        Language::RU => "Тип соединения",
+        Language::RU => "Тип канала",
         Language::RO => "Tipul conexiunii",
         Language::JA => "リンク タイプ",
         Language::UZ => "Havola turi",
@@ -350,7 +350,7 @@ pub fn unsupported_link_type_translation(language: Language) -> &'static str {
             "Typ łącza powiązany z tym adapterem nie jest jeszcze obsługiwany przez Sniffnet..."
         }
         Language::RU => {
-            "Тип соединения, связанный с этим адаптером, пока не поддерживается Sniffnet..."
+            "Тип канала, используемый этим адаптером, пока не поддерживается Sniffnet..."
         }
         Language::RO => {
             "Tipul conexiunii asociate acestui adaptor de rețea nu este încă suportat de Sniffnet..."
@@ -565,7 +565,7 @@ pub fn directory_translation(language: Language) -> &'static str {
         Language::FR => "Répertoire",
         Language::DE => "Ordner",
         Language::PL | Language::UZ | Language::SV => "Katalog",
-        Language::RU => "Директория",
+        Language::RU => "Папка",
         Language::RO => "Director",
         Language::JA => "ディレクトリー",
         Language::VI => "Thư mục",
@@ -596,7 +596,7 @@ pub fn select_dest_directory_translation(language: Language) -> &'static str {
         Language::FR => "Sélectionner le répertoire de destination",
         Language::DE => "Zielordner wählen",
         Language::PL => "Wybierz katalog docelowy",
-        Language::RU => "Выберите директорию назначения",
+        Language::RU => "Выберите папку назначения",
         Language::RO => "Selectează directorul destinație",
         Language::JA => "宛先のディレクトリーを選択する",
         Language::UZ => "Manzil katalogni tanlang",

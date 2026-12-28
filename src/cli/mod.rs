@@ -11,20 +11,20 @@ use iced::{Task, window};
     name = SNIFFNET_LOWERCASE,
     bin_name = SNIFFNET_LOWERCASE,
     version = APP_VERSION,
-    about = "Application to comfortably monitor your network traffic"
+    about = "Приложение для удобного мониторинга сетевого трафика"
 )]
 pub(crate) struct Args {
-    /// Start sniffing packets from the supplied network adapter
+    /// Начать захват пакетов с указанного сетевого адаптера
     #[arg(short, long, value_name = "NAME", default_missing_value = CONF.device.device_name.as_str(), num_args = 0..=1)]
     adapter: Option<String>,
-    /// Print the path to the configuration file
+    /// Показать путь к файлу конфигурации
     #[arg(short, long, exclusive = true)]
     config_path: bool,
     #[cfg(all(windows, not(debug_assertions)))]
-    /// Show the logs (stdout and stderr) of the most recent application run
+    /// Показать журнал (stdout и stderr) последнего запуска приложения
     #[arg(short, long, exclusive = true)]
     logs: bool,
-    /// Restore default settings
+    /// Восстановить настройки по умолчанию
     #[arg(short, long, exclusive = true)]
     restore_default: bool,
 }
@@ -59,10 +59,10 @@ impl Args {
 
         if args.restore_default {
             if Conf::default().store().is_ok() {
-                println!("Restored default settings");
+                println!("Настройки по умолчанию восстановлены");
                 std::process::exit(0);
             }
-            eprintln!("Could not restore default settings");
+            eprintln!("Не удалось восстановить настройки по умолчанию");
             std::process::exit(1);
         }
 
@@ -73,7 +73,7 @@ impl Args {
                 println!("{}", config_path.display());
                 std::process::exit(0);
             }
-            eprintln!("Could not retrieve configuration file path");
+            eprintln!("Не удалось получить путь к файлу конфигурации");
             std::process::exit(1);
         }
 

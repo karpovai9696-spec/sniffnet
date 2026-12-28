@@ -289,7 +289,7 @@ pub fn traffic_rate_translation<'a>(language: Language) -> Text<'a, StyleType> {
         Language::RO => "Rata de trafic",
         Language::KO => "트레픽 속도",
         Language::TR => "Trafik oranı",
-        Language::RU => "Cкорость трафика",
+        Language::RU => "Скорость трафика",
         Language::PT => "Taxa de tráfego",
         Language::EL => "Ρυθμός κίνησης",
         // Language::FA => "نرخ آمد و شد",
@@ -446,7 +446,7 @@ pub fn quit_analysis_translation(language: Language) -> &'static str {
         Language::RO => "Renunță la analiză",
         Language::KO => "분석종료",
         Language::TR => "Analizden çık",
-        Language::RU => "Закончить анализ",
+        Language::RU => "Завершить анализ",
         Language::PT => "Sair da análise",
         Language::EL => "Έξοδος ανάλυσης",
         // Language::FA => "خروج از تحلیل",
@@ -479,7 +479,7 @@ pub fn ask_clear_all_translation<'a>(language: Language) -> Text<'a, StyleType> 
         Language::RO => "Sigur doriți să ștergeți notificările?",
         Language::KO => "알림을 삭제하시겠습니까?",
         Language::TR => "Bildirimleri temizlemek istediğine emin misin?",
-        Language::RU => "Вы уверены, что хотите удлить все уведомления?",
+        Language::RU => "Вы уверены, что хотите удалить все уведомления?",
         Language::PT => "Tem a certeza que deseja eliminar as notificações?",
         Language::EL => "Είστε βέβαιοι ότι θέλετε να εκκαθαρίσετε τις ειδοποιήσεις;",
         // Language::FA => "آیا مطمئن هستید می خواهید اعلان ها را پاک کنید؟",
@@ -576,7 +576,7 @@ pub fn network_adapter_translation(language: Language) -> &'static str {
         Language::RO => "Adaptor de rețea",
         Language::KO => "네트워크 어뎁터",
         Language::TR => "Ağ adaptörü",
-        Language::RU => "Сетевой интерфейс",
+        Language::RU => "Сетевой адаптер",
         Language::PT => "Adaptador de rede",
         Language::EL => "Προσαρμογέας δικτύου",
         // Language::FA => "مبدل شبکه",
@@ -649,8 +649,8 @@ pub fn no_addresses_translation(language: Language) -> &'static str {
                                  Eğer gerçekten internete bağlı olduğunuza eminseniz, başka bir adaptör seçmeyi deneyiniz."
         }
         Language::RU => {
-            "Наблюдение за трафиком не возможно, потому что Вы выбрали интерфейс без активного адреса...\n\n\
-                                 Если Вы уверены, что подключены к Интернету, попробуйте выбрать другой интерфейс."
+            "Наблюдение за трафиком невозможно: выбранный адаптер не имеет активных адресов...\n\n\
+                                 Если вы уверены, что подключены к интернету, попробуйте выбрать другой адаптер."
         }
         Language::PT => {
             "Não é possível observar tráfego porque o adaptador que selecionou não tem endereços ativos...\n\n\
@@ -766,8 +766,8 @@ pub fn waiting_translation(language: Language) -> &'static str {
                                  İnternete bağlı olduğunuza ve doğru adaptörü seçtiğinize emin misiniz?"
         }
         Language::RU => {
-            "Трафик не обнаружен. Ожидаем сетевые пакеты...\n\n\
-                                 Вы уверены, что подключены к Интернету и выбрали правильный интерфейс?"
+            "Трафик пока не обнаружен. Ожидаем сетевые пакеты...\n\n\
+                                 Вы уверены, что подключены к интернету и выбрали правильный адаптер?"
         }
         Language::PT => {
             "Ainda não foi observado tráfego. Aguardando por pacotes...\n\n\
@@ -1292,7 +1292,7 @@ pub fn packets_translation(language: Language) -> &'static str {
         Language::RO => "Pachete",
         Language::KO => "패킷",
         Language::TR | Language::SV | Language::ID => "Paket",
-        Language::RU => "Пакетов",
+        Language::RU => "Пакеты",
         Language::PT => "Pacotes",
         Language::EL => "Πακέτα",
         // Language::FA => "بسته ها",
@@ -1361,7 +1361,7 @@ pub fn bytes_translation(language: Language) -> &'static str {
         Language::RO => "Octeți",
         Language::KO => "바이트",
         Language::TR | Language::UZ => "Bayt",
-        Language::RU => "Байтов",
+        Language::RU => "Байты",
         // Language::FA => "بایت ها",
         Language::SQ => "Bajtë",
         Language::FI => "Tavua",
@@ -1571,7 +1571,7 @@ pub fn appearance_title_translation<'a>(language: Language) -> Text<'a, StyleTyp
         Language::RO => "Selectați tema preferată",
         Language::KO => "태마를 선택하세요",
         Language::TR => "Favori temanızı seçin",
-        Language::RU => "Выберите предпочительную тему",
+        Language::RU => "Выберите предпочтительную тему",
         Language::PT => "Escolha o seu tema favorito",
         Language::EL => "Επιλέξτε το αγαπημένο σας θέμα",
         // Language::FA => "زمینه دلخواه خود را انتخاب کنید",
@@ -2396,7 +2396,7 @@ pub fn favorite_transmitted_translation(language: Language) -> &'static str {
         Language::RO => "Date noi transferate de la favorite",
         Language::KO => "즐겨찾기에서 새 데이터 교환",
         Language::TR => "Favorilerden yeni veri aktarıldı",
-        Language::RU => "Новый обмен данными в избранных соедиениях",
+        Language::RU => "Новый обмен данными с избранными",
         Language::PT => "Novos dados trocados dos favoritos",
         Language::EL => "Νέα δεδομένα έχουν ανταλλαγεί στα αγαπημένα",
         // Language::FA => "مبادله داده جدید از پسندیده ها",
@@ -2483,9 +2483,9 @@ pub fn no_notifications_set_translation<'a>(language: Language) -> Text<'a, Styl
                          Bildirimleri, ayarlardan etkinleştirebilirsin:"
         }
         Language::RU => {
-            "Уведомления пока не настроены!\n\n\
-                         После настройки, эта страница будет показывать журнал уведомлений\n\n\
-                         Вы можете включить уведомления в настройках:"
+            "Вы ещё не включили уведомления!\n\n\
+                         После включения эта страница будет показывать журнал уведомлений.\n\n\
+                         Включить уведомления можно в настройках:"
         }
         Language::PT => {
             "Ainda não ativou as notificações!\n\n\
@@ -2614,8 +2614,8 @@ pub fn no_notifications_received_translation<'a>(language: Language) -> Text<'a,
                          Bildirim aldığınız zaman burada gözükecektir"
         }
         Language::RU => {
-            "Нечего показывать в текущий момент...\n\n\
-                                Когда придут уведомления, они будут показаны тут"
+            "Пока нечего показывать...\n\n\
+                                Когда придут уведомления, они появятся здесь"
         }
         Language::PT => {
             "Nada para ver neste momento...\n\n\

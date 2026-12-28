@@ -13,9 +13,12 @@ struct AppVersion {
 
 /// Checks whether a newer release of Sniffnet is available on GitHub
 pub async fn is_newer_release_available() -> UpdateStatus {
-    is_newer_release_available_inner(6, 30).await
+    // Russian fork: upstream releases are English, so never query GitHub for them.
+    // The inner function is kept intact for the unit tests and for reference.
+    UpdateStatus::UpToDate
 }
 
+#[cfg_attr(not(test), allow(dead_code))]
 async fn is_newer_release_available_inner(
     max_retries: u8,
     seconds_between_retries: u8,

@@ -1982,8 +1982,8 @@ mod tests {
     fn test_correctly_update_language() {
         let mut sniffer = Sniffer::new(Conf::default());
 
-        assert_eq!(sniffer.conf.settings.language, Language::EN);
-        assert_eq!(sniffer.traffic_chart.language, Language::EN);
+        assert_eq!(sniffer.conf.settings.language, Language::RU);
+        assert_eq!(sniffer.traffic_chart.language, Language::RU);
         sniffer.update(Message::LanguageSelection(Language::IT));
         assert_eq!(sniffer.conf.settings.language, Language::IT);
         assert_eq!(sniffer.traffic_chart.language, Language::IT);

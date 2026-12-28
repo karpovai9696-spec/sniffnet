@@ -41,16 +41,27 @@ pub fn footer<'a>(
         _ => 14.0,
     };
 
+    let made_with = if language == Language::RU {
+        "Сделано с"
+    } else {
+        "Made with"
+    };
+    let by = if language == Language::RU {
+        ""
+    } else {
+        "by "
+    };
+
     let footer_row = Row::new()
         .spacing(10)
         .padding([0, 20])
         .align_y(Alignment::Center)
         .push(release_details_row)
-        .push(get_button_roadmap())
-        .push(get_button_wiki())
-        .push(get_button_github())
-        .push(get_button_news())
-        .push(get_button_sponsor())
+        .push(get_button_roadmap(language))
+        .push(get_button_wiki(language))
+        .push(get_button_github(language))
+        .push(get_button_news(language))
+        .push(get_button_sponsor(language))
         .push(
             Column::new()
                 .width(Length::Fill)
@@ -59,7 +70,7 @@ pub fn footer<'a>(
                     Row::new()
                         .height(Length::Fill)
                         .align_y(Alignment::Center)
-                        .push(Text::new("Made with").size(FONT_SIZE_FOOTER))
+                        .push(Text::new(made_with).size(FONT_SIZE_FOOTER))
                         .push(
                             Text::new("❤")
                                 .size(heart_size)
@@ -67,7 +78,7 @@ pub fn footer<'a>(
                                 .align_x(Alignment::Center)
                                 .align_y(Alignment::Center),
                         )
-                        .push(Text::new("by ").size(FONT_SIZE_FOOTER))
+                        .push(Text::new(by).size(FONT_SIZE_FOOTER))
                         .push(
                             Tooltip::new(
                                 rich_text![span("Giuliano Bellini").underline(true).link(())]
@@ -90,7 +101,15 @@ pub fn footer<'a>(
     )
 }
 
-fn get_button_roadmap<'a>() -> Tooltip<'a, Message, StyleType> {
+fn footer_label(language: Language, ru: &'static str, en: &'static str) -> &'static str {
+    if language == Language::RU {
+        ru
+    } else {
+        en
+    }
+}
+
+fn get_button_roadmap<'a>(language: Language) -> Tooltip<'a, Message, StyleType> {
     let content = button(
         Icon::Roadmap
             .to_text()
@@ -104,13 +123,21 @@ fn get_button_roadmap<'a>() -> Tooltip<'a, Message, StyleType> {
     .width(30)
     .on_press(Message::OpenWebPage(WebPage::Roadmap));
 
-    Tooltip::new(content, row_open_link_tooltip("Roadmap"), Position::Top)
-        .gap(10)
-        .class(ContainerType::Tooltip)
-        .delay(TOOLTIP_DELAY)
+    Tooltip::new(
+        content,
+        row_open_link_tooltip(footer_label(
+            language,
+            "Планы развития",
+            "Roadmap",
+        )),
+        Position::Top,
+    )
+    .gap(10)
+    .class(ContainerType::Tooltip)
+    .delay(TOOLTIP_DELAY)
 }
 
-fn get_button_wiki<'a>() -> Tooltip<'a, Message, StyleType> {
+fn get_button_wiki<'a>(language: Language) -> Tooltip<'a, Message, StyleType> {
     let content = button(
         Icon::Book
             .to_text()
@@ -124,13 +151,17 @@ fn get_button_wiki<'a>() -> Tooltip<'a, Message, StyleType> {
     .width(35)
     .on_press(Message::OpenWebPage(WebPage::Wiki));
 
-    Tooltip::new(content, row_open_link_tooltip("Wiki"), Position::Top)
-        .gap(7.5)
-        .class(ContainerType::Tooltip)
-        .delay(TOOLTIP_DELAY)
+    Tooltip::new(
+        content,
+        row_open_link_tooltip(footer_label(language, "Документация", "Wiki")),
+        Position::Top,
+    )
+    .gap(7.5)
+    .class(ContainerType::Tooltip)
+    .delay(TOOLTIP_DELAY)
 }
 
-fn get_button_github<'a>() -> Tooltip<'a, Message, StyleType> {
+fn get_button_github<'a>(language: Language) -> Tooltip<'a, Message, StyleType> {
     let content = button(
         Icon::GitHub
             .to_text()
@@ -143,13 +174,17 @@ fn get_button_github<'a>() -> Tooltip<'a, Message, StyleType> {
     .width(40)
     .on_press(Message::OpenWebPage(WebPage::Repo));
 
-    Tooltip::new(content, row_open_link_tooltip("GitHub"), Position::Top)
-        .gap(5)
-        .class(ContainerType::Tooltip)
-        .delay(TOOLTIP_DELAY)
+    Tooltip::new(
+        content,
+        row_open_link_tooltip(footer_label(language, "GitHub", "GitHub")),
+        Position::Top,
+    )
+    .gap(5)
+    .class(ContainerType::Tooltip)
+    .delay(TOOLTIP_DELAY)
 }
 
-fn get_button_news<'a>() -> Tooltip<'a, Message, StyleType> {
+fn get_button_news<'a>(language: Language) -> Tooltip<'a, Message, StyleType> {
     let content = button(
         Icon::News
             .to_text()
@@ -162,13 +197,17 @@ fn get_button_news<'a>() -> Tooltip<'a, Message, StyleType> {
     .width(35)
     .on_press(Message::OpenWebPage(WebPage::WebsiteNews));
 
-    Tooltip::new(content, row_open_link_tooltip("News"), Position::Top)
-        .gap(7.5)
-        .class(ContainerType::Tooltip)
-        .delay(TOOLTIP_DELAY)
+    Tooltip::new(
+        content,
+        row_open_link_tooltip(footer_label(language, "Новости", "News")),
+        Position::Top,
+    )
+    .gap(7.5)
+    .class(ContainerType::Tooltip)
+    .delay(TOOLTIP_DELAY)
 }
 
-fn get_button_sponsor<'a>() -> Tooltip<'a, Message, StyleType> {
+fn get_button_sponsor<'a>(language: Language) -> Tooltip<'a, Message, StyleType> {
     let content = button(
         Text::new('❤'.to_string())
             .size(23)
@@ -182,10 +221,18 @@ fn get_button_sponsor<'a>() -> Tooltip<'a, Message, StyleType> {
     .width(30)
     .on_press(Message::OpenWebPage(WebPage::WebsiteSponsor));
 
-    Tooltip::new(content, row_open_link_tooltip("Sponsor"), Position::Top)
-        .gap(10)
-        .class(ContainerType::Tooltip)
-        .delay(TOOLTIP_DELAY)
+    Tooltip::new(
+        content,
+        row_open_link_tooltip(footer_label(
+            language,
+            "Поддержать проект",
+            "Sponsor",
+        )),
+        Position::Top,
+    )
+    .gap(10)
+    .class(ContainerType::Tooltip)
+    .delay(TOOLTIP_DELAY)
 }
 
 pub(super) fn get_release_details<'a>(
