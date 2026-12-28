@@ -1,15 +1,16 @@
 # Sniffnet — русская сборка (неофициальный форк)
 
 Неофициальный форк [Sniffnet](https://github.com/GyulyVGC/sniffnet) с русским интерфейсом
-по умолчанию. Оригинал — Giuliano Bellini, лицензия MIT OR Apache-2.0; все права и
-упоминание автора сохранены.
+по умолчанию и русским мастером установки MSI. Оригинал — Giuliano Bellini, лицензия
+MIT OR Apache-2.0; все права и упоминание автора сохранены.
 
 - **Форк:** <https://github.com/karpovai9696-spec/sniffnet>
 - **Ветка:** `ru-localization`
 - **База:** апстрим `4b57a71` (15.12.2026, версия в `Cargo.toml` — `1.6.0`, включает
   исправления после тега `v1.6.0`: IPFIX и недостающие строки перевода).
 - **Версия в интерфейсе:** `Sniffnet 1.6.0-ru.1`.
-- **Установщик:** `Sniffnet-1.6.0-ru.1-x64.msi` (собирается в GitHub Actions).
+- **Установщик:** `Sniffnet-1.6.0-ru.1-x64.msi` (собирается в GitHub Actions; мастер
+  установки на русском, текст EULA — оригинальный английский).
 
 ## Что уже было в апстриме
 
@@ -25,7 +26,7 @@
 2. исправляет опечатки и неудачные формулировки в русских строках;
 3. убирает оставшиеся зашитые английские строки интерфейса;
 4. отключает предложение обновиться до английского апстрима;
-5. собирает и ставит Windows-сборку с русским интерфейсом.
+5. собирает и ставит Windows-сборку с русским интерфейсом и русским мастером установки.
 
 ## Отличия от апстрима
 
@@ -51,11 +52,17 @@
   описания аргументов в `--help`; `latency.rs`: запасное сообщение «Нет ответа».
 - `src/gui/sniffer.rs`: тест `test_correctly_update_language` ожидает `RU` как язык
   по умолчанию (вместо `EN`).
-- `resources/packaging/windows/setup.wxs`: `AllowSameVersionUpgrades="yes"` у
-  `MajorUpgrade`, чтобы MSI с той же версией `1.6.0` заменил официально
-  установленную 1.6.0. `UpgradeCode` не менялся.
+- `Cargo.toml` + `resources/packaging/windows/setup.wxs`: мастер MSI локализован
+  встроенными средствами WiX 3.11 — в `WixUIExtension` уже есть русская локализация
+  `ru-RU`; в `[package.metadata.wix]` добавлено `culture = "ru-RU"` (cargo-wix
+  передаёт `light -cultures:ru-RU`). В `setup.wxs`: XML в UTF-8, `Language="1049"`,
+  `Codepage="1251"`, `Languages="1049"`, `SummaryCodepage="1251"`, подключён
+  `UIRef WixUI_ErrorProgressText`; собственные строки (названия и описания фич,
+  ярлыки, текст про Npcap, сообщение о downgrade) переведены. `UpgradeCode` не менялся.
+  `AllowSameVersionUpgrades="yes"` у `MajorUpgrade` оставлен, чтобы MSI с той же
+  версией `1.6.0` заменил официально установленную 1.6.0.
 - `.github/workflows/ru-build.yml`: сборка x64-бинарника и MSI на `windows-latest`
-  (Npcap SDK 1.16, Rust stable, WiX 3.11, cargo-wix). Артефакт `sniffnet-ru-msi`
+  (Npcap SDK 1.16, Rust stable, WiX 3.11, cargo-wix 0.3.9). Артефакт `sniffnet-ru-msi`
   содержит `Sniffnet-1.6.0-ru.1-x64.msi` и `sha256sum.txt`. Только чтение
   репозитория, без релизов и записи.
 
@@ -88,11 +95,10 @@
 
 ## Что остаётся английским
 
-- **Мастер установки MSI** — стандартный `WixUI_FeatureTree` из WiX 3.11, как в
-  официальном установщике. Русский интерфейс — у самого приложения; мастер
-  установки, EULA и экран завершения остаются английскими (EULA — оригинальный
-  текст лицензии). Это осознанное ограничение: перевод встроенных диалогов WiX
-  потребовал бы собственной локализации WixUI и повышал риск сборки.
+- **Текст лицензионного соглашения** (`resources/packaging/windows/EULA.rtf`) на
+  странице лицензии в мастере MSI — оригинальный английский: это юридический текст,
+  его мы не переводили. Заголовок страницы, кнопки, остальные диалоги мастера,
+  фичи и экран завершения — на русском. `License.txt` (MIT/Apache) также оригинальный.
 - **Данные и контент**: названия стран/городов из GeoIP, имена сервисов и
   программ, темы оформления (`Dracula Dark` и т. п.), технические метки
   зарезервированных диапазонов (bogon) и multicast/broadcast, строки самого
@@ -130,7 +136,7 @@ cargo build --locked --release --target x86_64-pc-windows-msvc
 
 # 3. WiX 3.11 + cargo-wix
 #    распаковать wix311-binaries.zip в $env:TEMP\wix и добавить каталог в PATH
-cargo install cargo-wix --locked
+cargo install cargo-wix --version 0.3.9
 cargo wix --package sniffnet --no-build --nocapture --target x86_64-pc-windows-msvc
 # MSI появится в target\wix\sniffnet-1.6.0-*.msi
 ```
@@ -161,6 +167,8 @@ cargo wix --package sniffnet --no-build --nocapture --target x86_64-pc-windows-m
 ## Проверка
 
 - Сборка MSI: GitHub Actions `ru-build` (см. лог run); артефакт и его SHA-256.
+  В свойствах MSI проверяются `ProductLanguage=1049`, `ProductName=Sniffnet`,
+  `ProductVersion=1.6.0`; мастер установки — на русском.
 - Русский интерфейс: главный экран, «Настройки → Общие» (выбор языка),
   уведомления, футер, отсутствие предложения обновиться.
 - Проверено, что апдейтер не делает сетевых запросов к GitHub (функция сразу

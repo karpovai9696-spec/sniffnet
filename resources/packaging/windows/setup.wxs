@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="windows-1252"?>
+<?xml version="1.0" encoding="utf-8"?>
 
 <?if $(sys.BUILDARCH) = x64 or $(sys.BUILDARCH) = arm64 ?>
     <?define PlatformProgramFilesFolder = "ProgramFiles64Folder" ?>
@@ -12,25 +12,25 @@
         Name="Sniffnet"
         UpgradeCode="352ADDB7-26A5-46BB-B25B-94E379BC2408"
         Manufacturer="Giuliano Bellini"
-        Language="1033"
-        Codepage="1252"
+        Language="1049"
+        Codepage="1251"
         Version="$(var.Version)"
     >
         <Package Id="*"
             Keywords="Installer"
-            Description="Application to comfortably monitor your network traffic"
+            Description="Приложение для удобного мониторинга сетевого трафика"
             Manufacturer="Giuliano Bellini"
             InstallerVersion="450"
-            Languages="1033"
+            Languages="1049"
             Compressed="yes"
             InstallScope="perMachine"
-            SummaryCodepage="1252"
+            SummaryCodepage="1251"
         />
 
         <MajorUpgrade
             AllowSameVersionUpgrades="yes"
             Schedule="afterInstallInitialize"
-            DowngradeErrorMessage="A newer version of [ProductName] is already installed. Setup will now exit."
+            DowngradeErrorMessage="Более новая версия [ProductName] уже установлена. Мастер установки сейчас закроется."
         />
 
         <Media Id="1" Cabinet="media1.cab" EmbedCab="yes" DiskPrompt="CD-ROM #1"/>
@@ -73,7 +73,7 @@
                         <Shortcut
                             Id="ApplicationStartMenuShortcut"
                             Name="Sniffnet"
-                            Description="Application to comfortably monitor your network traffic"
+                            Description="Приложение для удобного мониторинга сетевого трафика"
                             Target="[APPLICATIONFOLDER]sniffnet.exe"
                             WorkingDirectory="APPLICATIONFOLDER"
                         />
@@ -95,7 +95,7 @@
                     <Shortcut
                         Id="ApplicationDesktopShortcut"
                         Name="Sniffnet"
-                        Description="Application to comfortably monitor your network traffic"
+                        Description="Приложение для удобного мониторинга сетевого трафика"
                         Target="[APPLICATIONFOLDER]sniffnet.exe"
                         WorkingDirectory="APPLICATIONFOLDER"
                     />
@@ -114,8 +114,8 @@
 
         <Feature
             Id="Binaries"
-            Title="Application"
-            Description="Installs all binaries and the license."
+            Title="Приложение"
+            Description="Устанавливает исполняемые файлы и лицензию."
             Level="1"
             ConfigurableDirectory="APPLICATIONFOLDER"
             AllowAdvertise="no"
@@ -127,8 +127,8 @@
 
             <Feature
                 Id="Environment"
-                Title="PATH Environment Variable"
-                Description="Add the install location of the [ProductName] executable to the PATH system environment variable. This allows the [ProductName] executable to be called from any location."
+                Title="Переменная среды PATH"
+                Description="Добавляет каталог установки [ProductName] в системную переменную среды PATH. Это позволяет запускать [ProductName] из любого каталога."
                 Level="1"
                 Absent="allow"
             >
@@ -137,8 +137,8 @@
 
             <Feature
                 Id="StartMenu"
-                Title="Start Menu Shortcut"
-                Description="Add [ProductName] shortcut in the Start Menu for quick search."
+                Title="Ярлык в меню «Пуск»"
+                Description="Добавляет ярлык [ProductName] в меню «Пуск» для быстрого поиска."
                 Level="1"
                 Absent="allow"
             >
@@ -147,8 +147,8 @@
 
             <Feature
                 Id="Desktop"
-                Title="Desktop Shortcut"
-                Description="Add the [ProductName] shortcut to the Desktop for quick access."
+                Title="Ярлык на рабочем столе"
+                Description="Добавляет ярлык [ProductName] на рабочий стол для быстрого доступа."
                 Level="1"
                 Absent="allow"
             >
@@ -163,11 +163,12 @@
 
         <Property Id="ARPHELPLINK" Value="https://github.com/GyulyVGC/sniffnet"/>
 
-        <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="Important: This application requires Npcap for proper functionality. If you have not installed Npcap yet, please install it now or the application will not run."/>
-        <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Open Npcap website"/>
+        <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="Важно: для корректной работы приложения требуется Npcap. Если вы ещё не установили Npcap, установите его сейчас, иначе приложение не будет работать."/>
+        <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Открыть сайт Npcap"/>
 
         <UI>
             <UIRef Id="WixUI_FeatureTree"/>
+            <UIRef Id="WixUI_ErrorProgressText"/>
 
             <Publish
                 Dialog="ExitDialog"

@@ -172,6 +172,7 @@ fontconfig = "*"
 
 [package.metadata.wix]
 include = [".\\resources\\packaging\\windows\\setup.wxs"]
+culture = "ru-RU"
 
 #═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 

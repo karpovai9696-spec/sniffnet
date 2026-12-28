@@ -41,7 +41,7 @@ jobs:
           Invoke-WebRequest -Uri "https://github.com/wixtoolset/wix3/releases/download/wix3112rtm/wix311-binaries.zip" -OutFile "$env:TEMP\wix-binaries.zip"
           Expand-Archive -LiteralPath "$env:TEMP\wix-binaries.zip" -DestinationPath "$env:TEMP\wix" -Force
           Add-Content -Path $env:GITHUB_PATH -Value "$env:TEMP\wix"
-          cargo install cargo-wix --locked
+          cargo install cargo-wix --version 0.3.9
 
       - name: Build MSI
         shell: pwsh
