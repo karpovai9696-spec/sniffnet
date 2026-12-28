@@ -127,7 +127,7 @@
 
             <Feature
                 Id="Environment"
-                Title="Переменная среды PATH"
+                Title="Переменная PATH"
                 Description="Добавляет каталог установки [ProductName] в системную переменную среды PATH. Это позволяет запускать [ProductName] из любого каталога."
                 Level="1"
                 Absent="allow"
@@ -147,7 +147,7 @@
 
             <Feature
                 Id="Desktop"
-                Title="Ярлык на рабочем столе"
+                Title="Ярлык: рабочий стол"
                 Description="Добавляет ярлык [ProductName] на рабочий стол для быстрого доступа."
                 Level="1"
                 Absent="allow"
