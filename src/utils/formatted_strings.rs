@@ -30,7 +30,7 @@ pub const APP_VERSION: &str = concat!(env!("CARGO_PKG_VERSION"), "-ru.1");
 #[allow(clippy::print_stdout)]
 pub fn print_cli_welcome_message() {
     let ver = APP_VERSION;
-    let box_width = 68;
+    let box_width: usize = 68;
     let title = format!("Sniffnet {ver}");
     let padding = box_width.saturating_sub(title.len());
     let mut title_line = " ".repeat(padding / 2);

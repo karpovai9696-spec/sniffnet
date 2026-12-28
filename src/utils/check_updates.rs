@@ -12,6 +12,8 @@ struct AppVersion {
 }
 
 /// Checks whether a newer release of Sniffnet is available on GitHub
+/// Kept async because the GUI calls it through `Task::perform`.
+#[allow(clippy::unused_async)]
 pub async fn is_newer_release_available() -> UpdateStatus {
     // Russian fork: upstream releases are English, so never query GitHub for them.
     // The inner function is kept intact for the unit tests and for reference.
