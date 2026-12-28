@@ -10,7 +10,7 @@ use jiff::tz::TimeZone;
 use sniffnet_packet_parser::LinkType;
 
 /// Application version number (to be displayed in gui footer).
-/// The Russian fork keeps the Cargo/MSI version at 1.6.0 (numeric MSI ProductVersion)
+/// The Russian fork keeps the Cargo/MSI version at 1.6.0 (numeric MSI `ProductVersion`)
 /// and appends its own suffix for display.
 pub const APP_VERSION: &str = concat!(env!("CARGO_PKG_VERSION"), "-ru.1");
 
